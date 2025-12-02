@@ -1,8 +1,21 @@
 <!DOCTYPE html>
-
-<body>
 {% extends "base.html" %}
+   
 {% block title%}Blog{%endblock%} 
+{% block content %}
+<h1>All Posts</h1>
+<table class="table table-striped" border="1"
+    <tr>
+        <th>Username</th>
+        <th>Post</th>
+    
+    </tr>
+    {% for newBlogPost in newBlogPosts %}
+    <tr>
+        <td>{{ newBlogPost.username }}</td>
+        <td>{{ newBlogPost.posttext }}</td>
+    </tr>
+    {% endfor %}
+</table>
 
-
-</body>
+{% endblock %}

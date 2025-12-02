@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="success">Posted Successfully!</h2>
+
+<div>
+<h3>Your Post:</h3>
+<p><strong>Username:</strong></p>
+<p><strong>Post:</strong></p>
+</div>
+
+<a href="{{ url_for('blog') }}">See your post</a>
+{% endblock %}

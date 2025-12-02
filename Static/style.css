@@ -11,3 +11,16 @@ p {
 font-size: 1.2em;
 color: #333;
 }
+.error{
+    color: red;
+}
+.success{
+    color: green;
+}
+form div{
+    margin: 10px 0;
+}
+label{
+    display: inline-block;
+    width: 120px;
+}

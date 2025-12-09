@@ -3,19 +3,22 @@
    
 {% block title%}Blog{%endblock%} 
 {% block content %}
-<h1>All Posts</h1>
-<table class="table table-striped" border="1"
-    <tr>
-        <th>Username</th>
-        <th>Post</th>
-    
-    </tr>
-    {% for newBlogPost in newBlogPosts %}
-    <tr>
-        <td>{{ newBlogPost.username }}</td>
-        <td>{{ newBlogPost.posttext }}</td>
-    </tr>
-    {% endfor %}
-</table>
+{% for newBlogPost in newBlogPosts %}
+<section>
+    <h2>{{ newBlogPost.username }}
+</h2>
+    <p>{{ newBlogPost.posttext }}</p>
+<form method="POST">
+    <div>
+        <label for="commentUsername">Username:</label>
+        <input type="text" id="commentUsername" name="commentUsername" required>
+    </div>
+    <div>
+        <label for="commenttext">Comment:</label>
+        <input type="commenttext" id="commenttext" name="commenttext" rows="3" required>
+    </div>
+    <button type="submit">Send</button>
+</form>
+</section>
 
-{% endblock %}
+{% endfor %}{% endblock %}

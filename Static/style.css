@@ -1,11 +1,12 @@
 body {
 font-family: Arial, sans-serif;
 background-color: #83e197;
-text-align: center;
+
 padding: 30px;
 }
 h1 {
 color: #0b7a03;
+text-align: center;
 }
 p {
 font-size: 1.2em;

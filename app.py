@@ -14,6 +14,13 @@ class Blogpost(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(100), nullable=False)
     posttext = db.Column(db.String(100), nullable=False)
+    
+
+class Comment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    commentUsername = db.Column(db.String(100), nullable=False)
+    commenttext = db.Column(db.String(100), nullable=False)
+
 
 with app.app_context():
     db.create_all()
@@ -24,6 +31,25 @@ def Home():
 
 @app.route("/blog")
 def blog():
+    if request.method == 'POST':
+        commentUsername = request.form.get('commentUsername', '').strip()
+        commenttext = request.form.get('commenttext', '').strip()
+        if not commentUsername or not commenttext:
+            error = "Please fill in all required fields"
+            return render_template('blog.html', error=error)
+        try:
+            new_Comment = Comment(
+                commentUsername=commentUsername,
+                commenttext=commenttext
+            )
+            db.session.add(new_Comment)
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            error = "An error occured while saving your comment. Please try again."
+            return render_template('blog.html', error=error)
+        return render_template('blog.html', commentUsername=commentUsername, commenttext=commenttext)
+    comments = Comment.query.all()
     newBlogPosts = Blogpost.query.all()
     return render_template("blog.html", newBlogPosts=newBlogPosts)
 
@@ -52,4 +78,5 @@ def newBlogPost():
         return render_template('postSuccess.html', username=username, posttext=posttext)   
     
     return render_template("newBlogPost.html")
+
 

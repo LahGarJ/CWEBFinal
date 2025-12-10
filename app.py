@@ -29,7 +29,7 @@ with app.app_context():
 def Home():
     return render_template("Home.html")
 
-@app.route("/blog")
+@app.route("/blog", methods={'GET', 'POST'})
 def blog():
     if request.method == 'POST':
         commentUsername = request.form.get('commentUsername', '').strip()
@@ -49,9 +49,9 @@ def blog():
             error = "An error occured while saving your comment. Please try again."
             return render_template('blog.html', error=error)
         return render_template('blog.html', commentUsername=commentUsername, commenttext=commenttext)
-    comments = Comment.query.all()
+    new_Comments = Comment.query.all()
     newBlogPosts = Blogpost.query.all()
-    return render_template("blog.html", newBlogPosts=newBlogPosts)
+    return render_template("blog.html", newBlogPosts=newBlogPosts, new_Comments=new_Comments)
 
 @app.route("/newBlogPost.html", methods={'GET', 'POST'})
 def newBlogPost():

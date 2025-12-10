@@ -4,21 +4,33 @@
 {% block title%}Blog{%endblock%} 
 {% block content %}
 {% for newBlogPost in newBlogPosts %}
+
 <section>
     <h2>{{ newBlogPost.username }}
 </h2>
     <p>{{ newBlogPost.posttext }}</p>
-<form method="POST">
+
+
+    <form method="POST">
     <div>
         <label for="commentUsername">Username:</label>
         <input type="text" id="commentUsername" name="commentUsername" required>
     </div>
+{% endfor %}
+
+{% for new_Comment in new_Comments %}
+    
     <div>
+        
         <label for="commenttext">Comment:</label>
         <input type="commenttext" id="commenttext" name="commenttext" rows="3" required>
+        
+        
     </div>
     <button type="submit">Send</button>
 </form>
+<h4>{{ new_Comment.commentUsername }}</h4>
+    <p>{{ new_Comment.commenttext }}</p>
 </section>
 
 {% endfor %}{% endblock %}
